@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Оцінка{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>{% if object %}Редагувати оцінку{% else %}Нова оцінка{% endif %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a href="{% url 'diary:list' %}" class="btn btn-secondary">Скасувати</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

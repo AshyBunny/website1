@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Профіль{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2>Профіль: {{ user.username }}</h2>
+            <p>Імʼя: {{ user.first_name }} {{ user.last_name }}</p>
+            <p>Email: {{ user.email }}</p>
+            <p>Роль: {{ user.profile.role }}</p>
+            <a href="/accounts/profile/edit/" class="btn btn-primary">Редагувати</a>
+        </div>
+    </div>
+{% endblock %}

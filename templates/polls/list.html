@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Опитування{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Опитування</h2>
+        {% if user.profile.is_moderator_or_admin %}
+            <a href="{% url 'polls:create' %}" class="btn btn-primary">Створити опитування</a>
+        {% endif %}
+    </div>
+    {% for poll in polls %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ poll.title }}</h5>
+                <p class="card-text">{{ poll.description }}</p>
+                <div class="mt-2">
+                    {% if poll.id in completed_polls %}
+                        <a href="{% url 'polls:results' poll.pk %}" class="btn btn-sm btn-success">Результати</a>
+                        <a href="{% url 'polls:take' poll.pk %}" class="btn btn-sm btn-outline-secondary">Пройти знову</a>
+                    {% else %}
+                        <a href="{% url 'polls:take' poll.pk %}" class="btn btn-sm btn-primary">Пройти</a>
+                    {% endif %}
+                    {% if user.profile.is_moderator_or_admin %}
+                        <a href="{% url 'polls:question_add' poll.pk %}" class="btn btn-sm btn-secondary">Додати питання</a>
+                        <a href="{% url 'polls:delete' poll.pk %}" class="btn btn-sm btn-danger">Видалити</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Опитувань поки немає.</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ poll.title }}{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>{{ poll.title }}</h2>
+            <p class="text-muted">Питання {{ step }} з {{ total }}</p>
+            <div class="progress mb-3">
+                <div class="progress-bar" style="width: {% widthratio step total 100 %}%"></div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ question.text }}</h5>
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for choice in question.choices.all %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="choice" value="{{ choice.pk }}" id="choice{{ choice.pk }}" required>
+                                <label class="form-check-label" for="choice{{ choice.pk }}">{{ choice.text }}</label>
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-primary mt-3">Далі</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

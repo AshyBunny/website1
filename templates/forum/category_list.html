@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Форум{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Форум</h2>
+        {% if user.is_authenticated and user.profile.is_moderator_or_admin %}
+            <a href="{% url 'forum:category_create' %}" class="btn btn-primary">Додати розділ</a>
+        {% endif %}
+    </div>
+    {% for category in categories %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ category.name }}</h5>
+                <p class="card-text">{{ category.description }}</p>
+                <a href="{% url 'forum:thread_list' category.pk %}" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>Розділів поки немає.</p>
+    {% endfor %}
+{% endblock %}

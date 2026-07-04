@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Подія{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>{% if object %}Редагувати подію{% else %}Нова подія{% endif %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a href="{% url 'events:list' %}" class="btn btn-secondary">Скасувати</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

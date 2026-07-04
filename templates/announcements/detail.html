@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ object.title }}</h2>
+    <small class="text-muted">{{ object.author }} | {{ object.created_at|date:"d.m.Y" }}</small>
+    <hr>
+    <p>{{ object.content }}</p>
+    <a href="{% url 'announcements:list' %}" class="btn btn-secondary">Назад</a>
+    {% if user.profile.is_moderator_or_admin %}
+        <a href="{% url 'announcements:update' object.pk %}" class="btn btn-warning">Редагувати</a>
+        <a href="{% url 'announcements:delete' object.pk %}" class="btn btn-danger">Видалити</a>
+    {% endif %}
+{% endblock %}

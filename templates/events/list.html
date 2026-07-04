@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Події{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Події</h2>
+        {% if user.is_authenticated and user.profile.is_moderator_or_admin %}
+            <a href="{% url 'events:create' %}" class="btn btn-primary">Додати подію</a>
+        {% endif %}
+    </div>
+    {% for event in events %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ event.title }}</h5>
+                <p class="card-text">{{ event.description|truncatewords:20 }}</p>
+                <small class="text-muted">
+                    📅 {{ event.start_date|date:"d.m.Y H:i" }}
+                    {% if event.location %} | 📍 {{ event.location }}{% endif %}
+                </small>
+                <div class="mt-2">
+                    <a href="{% url 'events:detail' event.pk %}" class="btn btn-sm btn-outline-primary">Детальніше</a>
+                    {% if user.is_authenticated and user.profile.is_moderator_or_admin %}
+                        <a href="{% url 'events:update' event.pk %}" class="btn btn-sm btn-warning">Редагувати</a>
+                        <a href="{% url 'events:delete' event.pk %}" class="btn btn-sm btn-danger">Видалити</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Подій поки немає.</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Результати{% endblock %}
+{% block content %}
+    <h2>Результати: {{ poll.title }}</h2>
+    {% for question in questions %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ question.text }}</h5>
+                {% for choice in question.choices.all %}
+                    {% with count=choice.pollresponse_set.count %}
+                        <div class="mb-1">
+                            <span>{{ choice.text }} — {{ count }} відповідей</span>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar" style="width: {% widthratio count question.choices.count 100 %}%">{{ count }}</div>
+                            </div>
+                        </div>
+                    {% endwith %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+    <a href="{% url 'polls:list' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}
